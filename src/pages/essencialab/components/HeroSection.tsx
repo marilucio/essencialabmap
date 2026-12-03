@@ -302,7 +302,7 @@ const HeroSection = () => {
               </p>
 
               {/* Headline Principal */}
-              <h1 className="mt-2.5 sm:mt-3 text-[clamp(1.375rem,6.9vw,2.25rem)] lg:text-[clamp(2.25rem,3vw,2.75rem)] leading-[1.12] tracking-[-0.02em] text-balance text-gray-900">
+              <h1 className="hero-title mt-2.5 sm:mt-3 text-[clamp(1.375rem,6.9vw,2.25rem)] lg:text-[clamp(2.25rem,3vw,2.75rem)] leading-[1.12] tracking-[-0.02em] text-balance text-gray-900">
                 {t("hero.title")}
               </h1>
 

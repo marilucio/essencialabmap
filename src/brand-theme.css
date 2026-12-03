@@ -20,6 +20,16 @@
   src: url("/fonts/map/inter-500-latin.woff2") format("woff2");
 }
 
+/* Manrope 800: só para o título da primeira dobra da landing (.hero-title).
+   Mesma origem dos outros pesos (Fontsource, subset latino, WOFF2 estático). */
+@font-face {
+  font-family: "Brand Manrope";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/map/manrope-800-latin.woff2") format("woff2");
+}
+
 .brand-theme {
   --brand-green: #08c16a;
   --brand-deep-green: #064e3b;
@@ -119,6 +129,10 @@
 .brand-theme :is(h1, h2, h3, h4) {
   font-family: "Brand Manrope", sans-serif;
   font-weight: 600;
+}
+/* Título da primeira dobra: o único em 800. Os demais títulos seguem em 600. */
+.brand-theme h1.hero-title {
+  font-weight: 800;
 }
 /* Inter só tem 400 e 500 carregados; sem isso o 700 cairia em negrito sintético. */
 .brand-theme :where(.font-semibold, .font-bold, .font-extrabold, strong, b) {
