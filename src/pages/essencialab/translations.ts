@@ -13,7 +13,7 @@ export const translations = {
       freeTrialBadge: "🎁 7 DIAS DE TESTE GRÁTIS",
       freeTrialSubtitle: "Todas as funções liberadas + Download Gratuito",
       socialProof:
-        "Centenas de consultores e terapeutas já usam o EssenciaLab para atrair novos contatos e fortalecer relacionamentos com clientes.",
+        "Centenas de consultores e terapeutas já usam",
       primaryCta: "Começar teste grátis de 7 dias",
       storeLinksHint: "Ou baixe direto na loja:",
       whatsappCtaHint: "Prefere ver antes de baixar?",
@@ -292,7 +292,7 @@ export const translations = {
         subtitle:
           "A análise facial pela câmera do celular gera o mapa em segundos. O Sistema MAP organiza a avaliação, guarda o histórico e lembra você dos retornos. Sem planilha, sem caderno.",
         socialProof:
-          "Centenas de profissionais de bem-estar já usam o EssenciaLab para abrir atendimentos e acompanhar seus clientes.",
+          "Centenas de profissionais de bem-estar já usam",
         // Rótulo exatamente como o app mostra hoje no cadastro (SignUpForm/RoleSelectionModal).
         trialRoleHint: "No cadastro, escolha 'Profissional de Saúde' para ter acesso ao Sistema MAP.",
       },
@@ -385,7 +385,7 @@ export const translations = {
       freeTrialBadge: "🎁 7-DAY FREE TRIAL",
       freeTrialSubtitle: "All features unlocked + Free Download",
       socialProof:
-        "Hundreds of consultants and therapists already use EssenciaLab to attract new contacts and strengthen client relationships.",
+        "Hundreds of consultants and therapists use it",
       primaryCta: "Start your 7-day free trial",
       storeLinksHint: "Or get it on the app stores:",
       whatsappCtaHint: "Rather see it before downloading?",
@@ -677,7 +677,7 @@ export const translations = {
         subtitle:
           "Facial analysis with your phone camera generates the map in seconds. The MAP System organizes the assessment, keeps each client's history and reminds you of follow-ups. No spreadsheets, no notebooks.",
         socialProof:
-          "Hundreds of wellness professionals already use EssenciaLab to open sessions and follow up with their clients.",
+          "Hundreds of wellness professionals use it",
         // Rótulo exatamente como o app mostra hoje no cadastro (SignUpForm/RoleSelectionModal).
         trialRoleHint:
           "At sign-up, choose 'Profissional de Saúde' (health professional) to access the MAP System.",
@@ -774,7 +774,7 @@ export const translations = {
       freeTrialBadge: "🎁 7 DÍAS DE PRUEBA GRATIS",
       freeTrialSubtitle: "Todas las funciones liberadas + Descarga gratuita",
       socialProof:
-        "Cientos de consultores y terapeutas ya usan EssenciaLab para atraer nuevos contactos y fortalecer relaciones con clientes.",
+        "Cientos de consultores y terapeutas ya lo usan",
       primaryCta: "Empezar prueba gratis de 7 días",
       storeLinksHint: "O descárgala directo en la tienda:",
       whatsappCtaHint: "¿Prefieres verlo antes de descargar?",
@@ -1067,7 +1067,7 @@ export const translations = {
         subtitle:
           "El análisis facial con la cámara del celular genera el mapa en segundos. El Sistema MAP organiza la evaluación, guarda el historial y te recuerda los seguimientos. Sin planillas, sin cuadernos.",
         socialProof:
-          "Cientos de profesionales del bienestar ya usan EssenciaLab para abrir sus atenciones y acompañar a sus clientes.",
+          "Cientos de profesionales del bienestar lo usan",
         // El formulario de registro del app muestra el rótulo solo en portugués.
         trialRoleHint: "En el registro, elige 'Profissional de Saúde' para acceder al Sistema MAP.",
       },

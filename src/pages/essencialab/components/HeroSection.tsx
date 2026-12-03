@@ -331,6 +331,11 @@ const HeroSection = () => {
                   renderTrialCta(PRIMARY_CTA)
                 )}
               </div>
+
+              {/* Prova social: uma linha curta, logo abaixo do botão principal */}
+              <p data-hero-proof className="mt-3 text-sm leading-normal text-gray-600">
+                {t("hero.socialProof")}
+              </p>
             </div>
 
             {/* Ações secundárias: botões de contorno, 44 px de altura mínima */}
@@ -385,10 +390,6 @@ const HeroSection = () => {
               )}
             </div>
 
-            {/* Prova social — "Centenas de consultores e terapeutas" */}
-            <p className="order-4 text-center text-sm leading-relaxed text-gray-600 lg:mt-5 lg:max-w-xl lg:border-t lg:border-green-200 lg:pt-4 lg:text-left">
-              {t("hero.socialProof")}
-            </p>
             </div>
 
             {/* O produto na dobra: vídeo demo no mockup de smartphone */}
