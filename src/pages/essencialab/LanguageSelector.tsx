@@ -20,10 +20,11 @@ const LanguageSelector: React.FC = () => {
   ];
 
   return (
-    <div className="fixed top-4 right-4 z-50">
+    // Só no topo da página (absolute): não acompanha a rolagem nem cobre o texto.
+    <div className="absolute top-3 sm:top-4 right-4 sm:right-6 lg:right-8 z-50">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="sm" className="bg-white/80 backdrop-blur-sm border-green-200 text-green-700 font-semibold shadow-md flex items-center gap-2">
+          <Button variant="outline" size="sm" className="h-11 min-w-11 sm:h-9 bg-white/80 backdrop-blur-sm border-green-200 text-green-700 font-semibold shadow-md flex items-center gap-2">
             <Globe className="w-4 h-4" />
             <span className="hidden sm:inline">
               {languages.find(l => l.code === language)?.label}

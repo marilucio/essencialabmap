@@ -19,7 +19,7 @@ const Index = () => {
     // globalmente, desativando animações de opacity/transform para quem pediu.
     <MotionConfig reducedMotion="user">
     <LanguageProvider>
-      <div className="brand-theme min-h-screen bg-gradient-to-b from-green-50 via-white to-green-50 overflow-x-hidden">
+      <div className="brand-theme relative min-h-screen bg-gradient-to-b from-green-50 via-white to-green-50 overflow-x-hidden">
         <LanguageSelector />
         {/* Layout sem distrações - Funil Linear */}
         <div className="flex flex-col w-full">
