@@ -4,7 +4,7 @@ interface BadgeProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   className?: string;
 }
 
-const GooglePlayIcon = ({ className }: { className?: string }) => (
+export const GooglePlayIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 512 512" className={className} xmlns="http://www.w3.org/2000/svg">
     <path fill="#2196f3" d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1z" />
     <path fill="#4caf50" d="M47.4 45.3l42.5 43.4 154.6 158.7 60.1-60.1L47.4 45.3z" />
