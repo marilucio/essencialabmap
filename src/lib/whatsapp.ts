@@ -11,7 +11,7 @@ export const WHATSAPP_NUMBER: string =
 // passada. A mensagem no idioma do visitante é enviada como sinal para o agente
 // de atendimento identificar o idioma da conversa já na primeira mensagem.
 export const WHATSAPP_DEMO_MESSAGE =
-  "Olá! Vi o EssenciaLab e quero ver a demonstração da análise facial.";
+  "Olá! Vi o EssenciaLab e fiquei com uma dúvida.";
 
 /** Monta o link wa.me com a mensagem pré-preenchida (idealmente localizada). */
 export function buildWhatsappLink(

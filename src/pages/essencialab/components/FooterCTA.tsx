@@ -131,7 +131,7 @@ const FooterCTA = () => {
 
                   {/* Loja como alternativa secundária, logo abaixo */}
                   <div className="text-white/90 text-sm space-y-3">
-                    <p>{t("hero.whatsappCtaHint")}</p>
+                    <p>{t("hero.storeLinksHint")}</p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                       <AppStoreBadge onClick={handleAppStoreClick} />
                       <GooglePlayBadge onClick={handleGooglePlayClick} />

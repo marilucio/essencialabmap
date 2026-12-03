@@ -85,6 +85,7 @@ const DemoVideo = () => {
 
             <video
               ref={videoRef}
+              data-demo-video
               className="w-full h-full object-cover bg-gray-100"
               poster={posterSrc}
               muted
@@ -244,6 +245,15 @@ const HeroSection = () => {
     );
   };
 
+  const handleWatchDemoClick = () => {
+    trackEvent("click_cta", { posicao: "hero_ver_demo" }, audience);
+    const video = document.querySelector<HTMLVideoElement>("[data-demo-video]");
+    if (!video) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    video.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    video.play().catch(() => {});
+  };
+
   const handleWhatsappClick = () => {
     trackPixel("Lead", { source: "whatsapp_hero" });
     trackEvent("click_whatsapp", { posicao: "hero" }, audience);
@@ -356,20 +366,18 @@ const HeroSection = () => {
                       Google Play
                     </button>
                   </div>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                    <p className="w-full sm:w-auto">
-                      {t("hero.whatsappCtaHint")}
-                    </p>
-                    <a
-                      href={buildWhatsappLink(t("whatsappPrefill"))}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={handleWhatsappClick}
+                  {/* Quem quer ver antes: rola até o vídeo demo. No computador
+                      o vídeo já está ao lado, então o botão some. */}
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 lg:hidden">
+                    <p className="w-full sm:w-auto">{t("hero.demoCtaHint")}</p>
+                    <button
+                      type="button"
+                      onClick={handleWatchDemoClick}
                       className={OUTLINE_BUTTON}
                     >
-                      <MessageCircle className="w-4 h-4 shrink-0" />
-                      {t("hero.whatsappCta")}
-                    </a>
+                      <Play className="w-4 h-4 shrink-0" />
+                      {t("hero.demoCta")}
+                    </button>
                   </div>
                 </div>
               )}

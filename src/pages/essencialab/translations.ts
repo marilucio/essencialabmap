@@ -3,7 +3,7 @@ export type Language = "pt" | "en" | "es";
 export const translations = {
   pt: {
     whatsappPrefill:
-      "Olá! Vi o EssenciaLab e quero ver a demonstração da análise facial.",
+      "Olá! Vi o EssenciaLab e fiquei com uma dúvida.",
     hero: {
       badge: "✨ Tecnologia Exclusiva para Consultores de Óleos Essenciais e Aromaterapeutas",
       title:
@@ -16,8 +16,10 @@ export const translations = {
         "Centenas de consultores e terapeutas já usam",
       primaryCta: "Começar teste grátis de 7 dias",
       storeLinksHint: "Ou baixe direto na loja:",
-      whatsappCtaHint: "Prefere ver antes de baixar?",
-      whatsappCta: "Receber demonstração no WhatsApp",
+      demoCtaHint: "Prefere ver antes de baixar?",
+      demoCta: "Ver o app funcionando",
+      whatsappCtaHint: "Ficou com alguma dúvida?",
+      whatsappCta: "Tirar dúvida no WhatsApp",
       whatsappProof: {
         badge: "🔥 RELACIONAMENTO QUE GERA RESULTADO",
         title: "844 PV em uma semana usando a Análise Facial",
@@ -375,7 +377,7 @@ export const translations = {
   },
   en: {
     whatsappPrefill:
-      "Hi! I saw EssenciaLab and I'd like to see the facial analysis demo.",
+      "Hi! I saw EssenciaLab and I have a question.",
     hero: {
       badge: "✨ Exclusive Technology for Essential Oil Consultants & Aromatherapists",
       title:
@@ -388,8 +390,10 @@ export const translations = {
         "Hundreds of consultants and therapists use it",
       primaryCta: "Start your 7-day free trial",
       storeLinksHint: "Or get it on the app stores:",
-      whatsappCtaHint: "Rather see it before downloading?",
-      whatsappCta: "Get a demo on WhatsApp",
+      demoCtaHint: "Rather see it before downloading?",
+      demoCta: "See the app in action",
+      whatsappCtaHint: "Still have a question?",
+      whatsappCta: "Ask a question on WhatsApp",
       whatsappProof: {
         badge: "🔥 RELATIONSHIPS THAT DELIVER",
         title: "844 PV in one week using Facial Analysis",
@@ -764,7 +768,7 @@ export const translations = {
   },
   es: {
     whatsappPrefill:
-      "¡Hola! Vi EssenciaLab y quiero ver la demostración del análisis facial.",
+      "¡Hola! Vi EssenciaLab y tengo una duda.",
     hero: {
       badge: "✨ Tecnología Exclusiva para Consultores de Aceites Esenciales y Aromaterapeutas",
       title:
@@ -777,8 +781,10 @@ export const translations = {
         "Cientos de consultores y terapeutas ya lo usan",
       primaryCta: "Empezar prueba gratis de 7 días",
       storeLinksHint: "O descárgala directo en la tienda:",
-      whatsappCtaHint: "¿Prefieres verlo antes de descargar?",
-      whatsappCta: "Recibir demostración por WhatsApp",
+      demoCtaHint: "¿Prefieres verlo antes de descargar?",
+      demoCta: "Ver la app en acción",
+      whatsappCtaHint: "¿Te quedó alguna duda?",
+      whatsappCta: "Resolver dudas por WhatsApp",
       whatsappProof: {
         badge: "🔥 RELACIONAMIENTO QUE GENERA RESULTADO",
         title: "844 PV en una semana usando el Análisis Facial",
