@@ -3,7 +3,12 @@ import { motion } from "framer-motion";
 import { Sparkles, CheckCircle, Lock, ArrowRight } from "lucide-react";
 import { useLanguage } from "../LanguageContext";
 import { trackPixel } from "../../../lib/whatsapp";
-import { buildTrialUrl, refreshTrialHref, withPublico } from "../../../lib/audience";
+import {
+  buildTrialDestination,
+  buildTrialUrl,
+  refreshTrialDestination,
+  withPublico,
+} from "../../../lib/audience";
 import { trackEvent } from "../../../lib/tracking";
 import { ViewPricingTracker } from "../../../components/ViewPricingTracker";
 import { trackStartTrial } from "../../map/tracking";
@@ -21,10 +26,6 @@ type Plan = {
   mapLink?: string;
 };
 
-const scrollToDownload = () => {
-  document.getElementById("download")?.scrollIntoView({ behavior: "smooth" });
-};
-
 const PricingSection = () => {
   const { t, audience } = useLanguage();
 
@@ -37,7 +38,7 @@ const PricingSection = () => {
   const handleFacialClick = () => {
     trackPixel("InitiateCheckout", { plan: "facial_monthly" });
     trackEvent("click_cta", { posicao: "planos" }, audience);
-    scrollToDownload();
+    window.open(buildTrialDestination("home", audience), "_blank", "noopener");
   };
 
   const handleProClick = () => {
@@ -49,7 +50,7 @@ const PricingSection = () => {
   const proFeatured = audience === "aroma" && pro !== null;
 
   const handleProTrialClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    refreshTrialHref(e.currentTarget, "home", audience);
+    refreshTrialDestination(e.currentTarget, "home", audience);
     trackEvent("click_cta", { posicao: "planos" }, audience);
     trackStartTrial("planos", "home", audience);
   };
@@ -209,7 +210,7 @@ const PricingSection = () => {
                     href={buildTrialUrl("home", audience)}
                     target="_blank"
                     rel="noopener"
-                    onPointerDown={(e) => refreshTrialHref(e.currentTarget, "home", audience)}
+                    onPointerDown={(e) => refreshTrialDestination(e.currentTarget, "home", audience)}
                     onClick={handleProTrialClick}
                     className="mt-6 w-full inline-flex items-center justify-center bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
                   >

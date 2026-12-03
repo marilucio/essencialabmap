@@ -10,7 +10,10 @@ import { Apple, MessageCircle, Play } from "lucide-react";
 import { buildWhatsappLink, trackPixel } from "../../../lib/whatsapp";
 import { localizedAsset } from "../../../lib/i18nAssets";
 import { isWhatsappVariant } from "../../../lib/trafficSource";
-import { buildTrialUrl, refreshTrialHref } from "../../../lib/audience";
+import {
+  TRIAL_FALLBACK_URL,
+  refreshTrialDestination,
+} from "../../../lib/audience";
 import { trackEvent } from "../../../lib/tracking";
 import { trackStartTrial } from "../../map/tracking";
 import BrandLogo from "../../../components/BrandLogo";
@@ -194,55 +197,37 @@ const HeroSection = () => {
 
   const showSticky = pastFold && !footerInView;
 
-  const scrollToDownload = () => {
-    document
-      .getElementById("download")
-      ?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  // Variante aroma (idiomas com plano Profissional): o CTA de teste leva ao
-  // teste no app, pelo mesmo caminho do TrialButton do /map. Nos demais casos
-  // (doterra, ou idioma sem plano Profissional), rola até a área de download.
+  // Variante aroma (idiomas com plano Profissional): mostra a dica de perfil
+  // junto do botão de teste.
   const trialHref =
-    audience === "aroma" && typeof t("pricing.pro") === "object"
-      ? buildTrialUrl("home", audience)
-      : null;
+    audience === "aroma" && typeof t("pricing.pro") === "object";
 
+  // O botão de teste abre o destino certo para o aparelho (Google Play, App
+  // Store ou essencialab.app no computador), decidido no clique.
   // posicao: "hero" (dobra) ou "sticky_mobile" (botão fixo do celular)
   const renderTrialCta = (
     className: string,
     posicao: string = "hero",
     tabIndex?: number,
-  ) =>
-    trialHref ? (
-      <a
-        href={trialHref}
-        target="_blank"
-        rel="noopener"
-        tabIndex={tabIndex}
-        onPointerDown={(e) => refreshTrialHref(e.currentTarget, "home", audience)}
-        onClick={(e) => {
-          refreshTrialHref(e.currentTarget, "home", audience);
-          trackEvent("click_cta", { posicao }, audience);
-          trackStartTrial(posicao, "home", audience);
-        }}
-        className={className}
-      >
-        {t("hero.primaryCta")}
-      </a>
-    ) : (
-      <button
-        type="button"
-        tabIndex={tabIndex}
-        onClick={() => {
-          trackEvent("click_cta", { posicao }, audience);
-          scrollToDownload();
-        }}
-        className={className}
-      >
-        {t("hero.primaryCta")}
-      </button>
-    );
+  ) => (
+    <a
+      href={TRIAL_FALLBACK_URL}
+      target="_blank"
+      rel="noopener"
+      tabIndex={tabIndex}
+      onPointerDown={(e) =>
+        refreshTrialDestination(e.currentTarget, "home", audience)
+      }
+      onClick={(e) => {
+        refreshTrialDestination(e.currentTarget, "home", audience);
+        trackEvent("click_cta", { posicao }, audience);
+        trackStartTrial(posicao, "home", audience);
+      }}
+      className={className}
+    >
+      {t("hero.primaryCta")}
+    </a>
+  );
 
   const handleAppStoreClick = () => {
     trackPixel("InitiateCheckout", { platform: "appstore" });

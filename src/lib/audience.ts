@@ -6,6 +6,7 @@
 // manter ao navegar, e repassado nos links para o /map e no TRIAL_URL.
 import { TRIAL_URL } from "@/pages/map/constants";
 import { UTM_KEYS, getAttribution, getTrackingLanguage } from "@/lib/attribution";
+import { getPlatformLink } from "@/lib/utils";
 
 export type Publico = "doterra" | "aroma";
 
@@ -84,4 +85,31 @@ export function refreshTrialHref(
   publico: Publico | null,
 ): void {
   link.href = buildTrialUrl(pagina, publico);
+}
+
+/** Destino inicial do botão de teste, antes de sabermos o aparelho (sem JS/SSR). */
+export const TRIAL_FALLBACK_URL = "https://essencialab.app";
+
+/**
+ * Destino do botão "teste grátis" da landing, decidido pelo aparelho, sem
+ * perguntar: Android abre a Google Play na página do app, iPhone/iPad abre a
+ * App Store (quem já tem o app vê "Abrir" na loja) e computador abre o app web
+ * em essencialab.app, com a atribuição do buildTrialUrl.
+ */
+export function buildTrialDestination(
+  pagina: "home" | "map",
+  publico: Publico | null,
+): string {
+  const platform = getPlatformLink();
+  if (!platform.startsWith(TRIAL_FALLBACK_URL)) return platform;
+  return buildTrialUrl(pagina, publico);
+}
+
+/** Atualiza o href do botão de teste no clique, com o destino do aparelho. */
+export function refreshTrialDestination(
+  link: HTMLAnchorElement,
+  pagina: "home" | "map",
+  publico: Publico | null,
+): void {
+  link.href = buildTrialDestination(pagina, publico);
 }

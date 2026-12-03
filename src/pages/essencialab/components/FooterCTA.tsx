@@ -6,7 +6,7 @@ import { GooglePlayBadge } from "../../../components/badges/GooglePlayBadge";
 import { useLanguage } from "../LanguageContext";
 import { buildWhatsappLink, trackPixel } from "../../../lib/whatsapp";
 import { isWhatsappVariant } from "../../../lib/trafficSource";
-import { buildTrialUrl, refreshTrialHref } from "../../../lib/audience";
+import { buildTrialUrl, refreshTrialDestination } from "../../../lib/audience";
 import { trackEvent } from "../../../lib/tracking";
 import { trackStartTrial } from "../../map/tracking";
 
@@ -147,9 +147,9 @@ const FooterCTA = () => {
                       href={buildTrialUrl("home", audience)}
                       target="_blank"
                       rel="noopener"
-                      onPointerDown={(e) => refreshTrialHref(e.currentTarget, "home", audience)}
+                      onPointerDown={(e) => refreshTrialDestination(e.currentTarget, "home", audience)}
                       onClick={(e) => {
-                        refreshTrialHref(e.currentTarget, "home", audience);
+                        refreshTrialDestination(e.currentTarget, "home", audience);
                         trackEvent("click_cta", { posicao: "final" }, audience);
                         trackStartTrial("final", "home", audience);
                       }}
